@@ -1,4 +1,5 @@
 ---
+import { toScriptJson } from '../lib/jsonLd'
 import AdSenseManager from '../components/AdSenseManager'
 import CookieConsentBanner from '../components/CookieConsentBanner'
 import { getAdsenseConfig } from '../lib/server/env'
@@ -85,7 +86,7 @@ const jsonLd = structuredData
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absoluteImageUrl} />
 
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline type="application/ld+json" set:html={toScriptJson(jsonLd)} />
     <!-- Aplica el tema guardado antes del primer pintado para que no parpadee -->
     <script is:inline>
       (function () {
