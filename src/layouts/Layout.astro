@@ -5,6 +5,7 @@ import ThemeInit from '../components/ThemeInit.astro'
 import ThemeSwitch from '../components/ThemeSwitch.astro'
 import { getAdsenseConfig } from '../lib/server/env'
 import { canServeAdsOnPage } from '../lib/ads'
+import { toScriptJson } from '../lib/jsonLd'
 
 interface Props {
   title?: string
@@ -82,7 +83,7 @@ const jsonLd = structuredData
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absoluteImageUrl} />
 
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline type="application/ld+json" set:html={toScriptJson(jsonLd)} />
     <ThemeInit />
   </head>
   <body>
