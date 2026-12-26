@@ -7,6 +7,7 @@ import LandingCourses from '../components/LandingCourses.jsx'
 import { neon } from '@neondatabase/serverless'
 import { getDatabaseUrl } from '../lib/server/env'
 import { getCourseName, getGradeInfo } from '../lib/curriculum'
+import { quizHeading } from '../lib/quizSeo'
 
 const { client: adsenseClient, enabledByEnv: adsEnabledByEnv } = getAdsenseConfig()
 
@@ -41,8 +42,8 @@ try {
 }
 ---
 <Layout
-  title="Hacer y crear cuestionarios online"
-  description="Busca, resuelve y crea cuestionarios tipo test online. Una herramienta rápida para estudiar por curso, asignatura y tema sin distracciones."
+  title="Tests de ASIR con soluciones"
+  description="Tests de ASIR con soluciones explicadas, por curso, asignatura y tema: RAID, DNS, DHCP, SSH, LDAP, MySQL y más. También puedes crear tus cuestionarios."
   structuredData={[
     {
       '@context': 'https://schema.org',
@@ -71,8 +72,8 @@ try {
     <section class="landing-search" id="catalog-section" aria-labelledby="catalog-heading">
       <header class="landing-header landing-header--centered">
         <p class="section-kicker">Cuestionarios hechos por alumnos</p>
-        <h1 id="catalog-heading">Busca un cuestionario</h1>
-        <p class="hero-subtitle">Encuentra tests por curso, asignatura o tema. Entra, responde y revisa resultados sin distracciones.</p>
+        <h1 id="catalog-heading">Tests de ASIR con soluciones</h1>
+        <p class="hero-subtitle">Busca un cuestionario por curso, asignatura o tema. Entra, responde y revisa resultados sin distracciones.</p>
         <div class="study-terminal" aria-label="Flujo de estudio">
           <span>&gt; selecciona asignatura</span>
           <span>&gt; responde preguntas</span>
@@ -88,7 +89,7 @@ try {
       <section class="landing-topics" aria-labelledby="topics-heading">
         <div class="section-heading">
           <p class="section-kicker">Temas</p>
-          <h2 id="topics-heading">Tests de ASIR con soluciones explicadas</h2>
+          <h2 id="topics-heading">Todos los tests por tema</h2>
           <p>Cada tema incluye todas sus preguntas con la respuesta correcta y una explicación, y un test aleatorio para practicar.</p>
         </div>
         {topicsByGrade.map(({ grado, topics }) => (
@@ -98,7 +99,7 @@ try {
               {topics.map((topic) => (
                 <a href={topic.href} class="unit-card">
                   <article>
-                    <strong>{topic.title}</strong>
+                    <strong>{quizHeading(topic.title)}</strong>
                     <span class="unit-title"><span class="card-tag">{topic.course}</span> · {topic.questions} preguntas con soluciones</span>
                   </article>
                   <span class="unit-action">Repasar</span>

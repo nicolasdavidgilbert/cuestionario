@@ -5,6 +5,7 @@ import { getAdsenseConfig, getDatabaseUrl } from '../lib/server/env'
 import { getCourseInfo, getGradeInfo } from '../lib/curriculum'
 import AdSenseAd from '../components/AdSenseAd'
 import { getFeedAdPositions } from '../lib/feedAds'
+import { quizHeading } from '../lib/quizSeo'
 
 export const prerender = false
 
@@ -133,7 +134,7 @@ if (catalogLoadFailed) {
                 <>
                   <a href={`/${grado}/${course.id}/${unit.id}`} class="unit-card">
                     <article>
-                      <strong>{unit.title || unit.id.toUpperCase()}</strong>
+                      <strong>{quizHeading(unit.title || unit.id.toUpperCase())}</strong>
                       <span class="unit-title"><span class="card-tag">{course.id.toUpperCase()}</span> · {unit.questionCount} preguntas con soluciones</span>
                     </article>
                     <span class="unit-action">Empezar</span>
