@@ -4,6 +4,7 @@ import Quiz from '../../../components/Quiz.tsx'
 import { neon } from '@neondatabase/serverless'
 import { getDatabaseUrl } from '../../../lib/server/env'
 import { getCatalog, gradeInfo as findGradeInfo, subjectInfo, topicInfo, type Catalog } from '../../../lib/server/catalogService'
+import { quizHeading, quizKeyword, quizPageTitle } from '../../../lib/quizSeo'
 
 export const prerender = false
 
@@ -88,10 +89,10 @@ const topic = topicInfo(names, grado || '', curso || '', unidad || '', quiz?.tit
 const questionCount = Array.isArray(quiz?.questions) ? quiz.questions.length : 0
 // Nombre del tema administrado en el catálogo; si no existe, el título del cuestionario.
 const readableTitle = topic.name || [unidad, curso, grado].filter(Boolean).join(' - ')
-const title = `${readableTitle}: test con soluciones · ${courseInfo.name}`
+const title = quizPageTitle(readableTitle, courseInfo.name)
 const description = (quiz?.description
   ? `${quiz.description} ${questionCount} preguntas tipo test con respuesta y explicación.`
-  : `${questionCount} preguntas tipo test con soluciones explicadas sobre ${readableTitle}, de ${courseInfo.name} (${gradeInfo.name}).`
+  : `${questionCount} preguntas tipo test con soluciones explicadas sobre ${quizKeyword(readableTitle)}, de ${courseInfo.name} (${gradeInfo.name}).`
 ).slice(0, 160)
 ---
 
@@ -129,7 +130,7 @@ const description = (quiz?.description
       {
         '@type': 'ListItem',
         position: 5,
-        name: readableTitle,
+        name: quizHeading(readableTitle),
         item: new URL(Astro.url.pathname, Astro.site ?? 'https://cuestionario.online').toString()
       }
     ]
@@ -148,7 +149,7 @@ const description = (quiz?.description
       curso={curso}
       unidad={unidad}
       quizId={renderableQuiz.id}
-      pageTitle={renderableQuiz.title || readableTitle}
+      pageTitle={quizHeading(readableTitle)}
       questions={renderableQuiz.questions}
       description={renderableQuiz.description || ''}
       gradeName={gradeInfo.name}
@@ -164,7 +165,7 @@ const description = (quiz?.description
             {relatedUnits.map((unit) => (
               <a href={`/${grado}/${curso}/${unit.unidad}`} class="unit-card">
                 <article>
-                  <strong>{unit.title}</strong>
+                  <strong>{quizHeading(unit.title)}</strong>
                   <span class="unit-title"><span class="card-tag">{gradeInfo.name}</span> · Test con soluciones explicadas</span>
                 </article>
                 <span class="unit-action">Repasar</span>
